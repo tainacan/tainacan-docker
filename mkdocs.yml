@@ -40,6 +40,7 @@ nav:
   - How-to guides:
       - Develop with live reload: how-to/develop-with-live-reload.md
       - Try semantic search locally: how-to/try-semantic-search-locally.md
+      - Package a plugin zip: how-to/package-a-plugin-zip.md
   - Reference:
       - Make targets: reference/make-targets.md
   - Explanation:
