@@ -9,8 +9,7 @@ list. There are no shell wrapper scripts.
 |---|---|
 | `make help` | List targets (the default goal) |
 | `make env` | Create `.env` from `.env.example` when missing |
-| `make submodules` | `git submodule update --init --recursive` |
-| `make config` | Write `build-config.cfg` for both submodules (gitignored upstream) |
+| `make config` | Write `build-config.cfg` in the plugin checkout (gitignored upstream) |
 | `make setup` | First run: assets, stack, WordPress install, hardening |
 | `make up` | Start `db`, `wordpress`, `nginx` |
 | `make up-elastic` | Same, plus Elasticsearch |
@@ -35,6 +34,7 @@ list. There are no shell wrapper scripts.
 | `make vendor` | Install plugin PHP dependencies (`src/vendor`) when missing; prerequisite of `make assets` |
 | `make assets` | One-shot development build of the plugin |
 | `make assets-prod` | One-shot production build |
+| `make package` | Production plugin zip at `dist/tainacan.zip`. See [Package a plugin zip](../how-to/package-a-plugin-zip.md) |
 | `make watch` | Rebuild assets when sources change (polling, every 2s) |
 
 ## Quality
@@ -67,7 +67,7 @@ All have defaults in `.env.example`; `.env` overrides them.
 | `DB_NAME` / `DB_USER` / `DB_PASSWORD` / `DB_ROOT_PASSWORD` | `tainacan` | Database credentials |
 | `DB_PORT` | `3306` | Host port for MariaDB |
 | `DB_PREFIX` | `wp_` | Table prefix |
-| `TAINACAN_PLUGIN_PATH` | `./tainacan` | Plugin repository root (submodule or absolute path) |
+| `TAINACAN_PLUGIN_PATH` | `../tainacan` | Plugin repository root (sibling clone or absolute path) |
 | `TAINACAN_BG_LOOPBACK_URL` | `http://nginx` | Internal base URL for the Tainacan background-process loopback (see below) |
 | `ES_PORT` | `9200` | Host port for Elasticsearch |
 
