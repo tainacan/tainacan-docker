@@ -274,8 +274,13 @@ The plugin's `build.sh` runs, gated by md5 checksums so unchanged steps are skip
 
 It then rsyncs to `/tmp/tainacan-dist` (set by `make config`). `make assets` and
 `make assets-prod` discard that container, because WordPress reads the mounted
-source directly. `make package` zips that in-container tree to `dist/tainacan.zip`
-and runs `composer install` again so `src/vendor` keeps its development packages.
+source directly. `make package` empties the composer, Sass and JavaScript
+checksums (not the npm one) so `./build.sh --prod` does not reuse a development
+build, zips that in-container tree to `dist/tainacan.zip`, and runs
+`composer install` again so `src/vendor` keeps its development packages. If
+that install fails, the previous `src/vendor` is copied back and the target
+fails. A rejected zip is removed. Sass and JavaScript checksums are emptied
+again afterwards, so the next `make assets` rebuilds development assets.
 
 The step gate is a checksum file, and `build.sh` writes it even when
 `composer install` fails, so a failed install silently disables the Composer step

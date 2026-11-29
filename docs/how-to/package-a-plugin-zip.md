@@ -18,5 +18,11 @@ Upload Plugin.
 
 The same command leaves minified assets in the plugin checkout's `src/`
 (`TAINACAN_PLUGIN_PATH`, `../tainacan` by default). Run `make assets` when you
-go back to development builds. Development Composer packages are restored in
-that checkout's `src/vendor` before the command finishes.
+go back to development builds. That rebuild is not skipped: the Sass and
+JavaScript checksums are cleared after packaging. The npm checksum is left
+alone.
+
+Development Composer packages are restored in that checkout's `src/vendor`
+before the command finishes. If `composer install` fails, the previous
+`src/vendor` is put back and the command fails, so the checkout is not left
+on a production install. A zip that fails the package check is deleted.

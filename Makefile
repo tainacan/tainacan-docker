@@ -45,9 +45,15 @@ WATCH := $(COMPOSE) --profile watch
 PACKAGE_ZIP := $(CURDIR)/dist/tainacan.zip
 
 # PHP ZipArchive, run in the builder. Make eats single $, so PHP variables are $$.
+# A rejected archive is closed and removed so dist/ is not left with a partial zip.
 define PACKAGE_ZIP_PHP
 $$root = '/tmp/tainacan-dist';
 $$dest = '/out/tainacan.zip';
+$$abandon = function () use ($$dest) {
+    if (is_file($$dest)) {
+        unlink($$dest);
+    }
+};
 if (!is_file($$root . '/tainacan.php')) {
     fwrite(STDERR, "production build did not produce tainacan.php\n");
     exit(1);
@@ -55,6 +61,7 @@ if (!is_file($$root . '/tainacan.php')) {
 $$zip = new ZipArchive();
 if ($$zip->open($$dest, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
     fwrite(STDERR, "could not create zip\n");
+    $$abandon();
     exit(1);
 }
 $$iterator = new RecursiveIteratorIterator(
@@ -68,6 +75,8 @@ foreach ($$iterator as $$file) {
     $$rel = str_replace('\\', '/', substr($$file->getPathname(), strlen($$root) + 1));
     if (str_ends_with($$rel, '.js.map') || str_ends_with($$rel, '.vue') || str_starts_with($$rel, 'vendor/phpunit/')) {
         fwrite(STDERR, "unexpected file in package: $$rel\n");
+        $$zip->close();
+        $$abandon();
         exit(1);
     }
     if ($$rel === 'tainacan.php') {
@@ -77,12 +86,68 @@ foreach ($$iterator as $$file) {
 }
 if (!$$sawPlugin) {
     fwrite(STDERR, "zip is missing tainacan/tainacan.php\n");
+    $$zip->close();
+    $$abandon();
     exit(1);
 }
 $$zip->close();
 echo $$dest, "\n";
 endef
 export PACKAGE_ZIP_PHP
+
+# Runs in the builder (workdir /repo). build.sh skips a step when its checksum
+# file matches, and that checksum ignores --prod, so a development build would
+# be packaged and the next `make assets` would not rebuild it. Empty the
+# composer, Sass and JavaScript checksums before the production build. Leave
+# the npm checksum alone. After the build, copy the previous src/vendor aside
+# and run `composer install`; if that fails, put the copy back so the checkout
+# is not left on --no-dev. Then empty the Sass and JavaScript checksums again
+# so the next development build is not skipped.
+define PACKAGE_BUILD_SH
+set -eu
+rm -rf /out/tainacan
+rm -f /out/tainacan.zip
+rm -rf /tmp/vendor-dev
+if [ -d src/vendor ]; then
+    cp -a src/vendor /tmp/vendor-dev
+fi
+: > last-composer-build.md5
+: > last-js-build.md5
+: > last-sass-build.md5
+set +e
+./build.sh --prod && php -r "$$PACKAGE_ZIP_PHP"
+status=$$?
+set -e
+echo ">> Restoring development Composer dependencies"
+restore_failed=0
+if ! composer install; then
+    restore_failed=1
+    echo ">> composer install failed while restoring development dependencies." >&2
+    if [ -d /tmp/vendor-dev ]; then
+        rm -rf src/vendor
+        if ! cp -a /tmp/vendor-dev src/vendor; then
+            echo ">> Could not put the previous src/vendor back. It may be a production install." >&2
+        else
+            echo ">> Put the previous src/vendor back." >&2
+        fi
+    else
+        echo ">> src/vendor has no development packages. In the plugin checkout, run composer install." >&2
+        echo ">> make vendor will not reinstall while src/vendor/autoload.php exists." >&2
+    fi
+    if [ -f /out/tainacan.zip ]; then
+        echo ">> dist/tainacan.zip was written, but this command failed because development dependencies were not restored." >&2
+    fi
+fi
+: > last-js-build.md5
+: > last-sass-build.md5
+if [ "$$restore_failed" -ne 0 ]; then
+    exit 1
+fi
+if [ "$$status" -ne 0 ]; then
+    exit "$$status"
+fi
+endef
+export PACKAGE_BUILD_SH
 
 .DEFAULT_GOAL := help
 
@@ -150,12 +215,9 @@ package: config ## Write dist/tainacan.zip for upload to another WordPress site
 	@echo ">> Building a production package (a few minutes)"
 	@mkdir -p "$(CURDIR)/dist"
 	@$(WATCH) build builder
-	@set -e; \
-	status=0; \
-	$(WATCH) run --rm --no-deps -v "$(CURDIR)/dist:/out" -e PACKAGE_ZIP_PHP builder sh -lc 'rm -rf /out/tainacan; rm -f /out/tainacan.zip last-*; ./build.sh --prod && php -r "$$PACKAGE_ZIP_PHP"' || status=$$?; \
-	echo ">> Restoring development Composer dependencies in $(TAINACAN_PLUGIN_PATH)/src/vendor"; \
-	$(WATCH) run --rm --no-deps builder composer install; \
-	test "$$status" -eq 0
+	@$(WATCH) run --rm --no-deps -v "$(CURDIR)/dist:/out" \
+		-e PACKAGE_ZIP_PHP -e PACKAGE_BUILD_SH \
+		builder sh -lc 'eval "$$PACKAGE_BUILD_SH"'
 	@echo ">> Wrote $(PACKAGE_ZIP)"
 	@echo ">> Compiled assets in $(TAINACAN_PLUGIN_PATH)/src are production files. Run 'make assets' to build development assets again."
 
