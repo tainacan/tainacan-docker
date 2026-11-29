@@ -162,7 +162,7 @@ make wp ARGS="eval 'var_dump( wp_has_ability( \"tainacan/metadata-types-list\" )
 
 **Gate 3 — Checkpoint**
 
-- Commit inside `tainacan/` as `sprint-01: ability foundation and REST bridge`.
+- Commit in the plugin repository as `sprint-01: ability foundation and REST bridge`.
 - Fill the execution log below with findings.
 - One line in [`../progress/activity-log.md`](../progress/activity-log.md).
 - Flip the board row in [`roadmap.md`](roadmap.md).

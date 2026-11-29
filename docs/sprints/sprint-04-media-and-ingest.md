@@ -76,7 +76,7 @@ collection for semantic search.
 
 Gate 1: `make guard`, `php -l`, ability count.
 Gate 2: `--filter Test_Abilities`, `make test`, upload smoke against the live site, `make docs-build`.
-Gate 3: submodule commit, findings, activity log, board.
+Gate 3: plugin repository commit, findings, activity log, board.
 
 ## Risks
 

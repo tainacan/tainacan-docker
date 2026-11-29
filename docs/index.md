@@ -3,7 +3,8 @@
 Documentation for this repository: a local development environment for the
 Tainacan WordPress plugin.
 
-The plugin is a git submodule mounted into a containerised WordPress.
+The plugin is a separate git checkout, mounted from `TAINACAN_PLUGIN_PATH`
+(default `../tainacan`) into a containerised WordPress.
 PHP edits are live; assets rebuild through a watcher container.
 
 ## How this documentation is organised

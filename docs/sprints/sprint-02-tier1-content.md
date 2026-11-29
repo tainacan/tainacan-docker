@@ -121,7 +121,7 @@ Media upload, workflow abilities, anything in Phase 2.
 Gate 1: `make guard`, `php -l` on changed files, plugin load.
 Gate 2: `--filter Test_Abilities`, then `make test`, then a create-through-ability
 smoke on the live site, then `make docs-build`.
-Gate 3: submodule commit, findings below, activity log, board update.
+Gate 3: plugin repository commit, findings below, activity log, board update.
 
 ## Exit criteria
 

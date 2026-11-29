@@ -8,13 +8,13 @@ once.
 
 PHP is read straight from the bind mount, so there is nothing to build.
 
-1. Edit any file under `tainacan/src/`, for example
-   `tainacan/src/classes/repositories/class-tainacan-items.php`.
+1. Edit any file under `TAINACAN_PLUGIN_PATH/src/`, for example
+   `TAINACAN_PLUGIN_PATH/src/classes/repositories/class-tainacan-items.php`.
 2. Save the file.
 3. Reload the page in your browser.
 
-If the change does not appear, confirm the file is really under `tainacan/src/`
-and not elsewhere in the plugin repository. WordPress only loads `src/`.
+If the change does not appear, confirm the file is really under that checkout's
+`src/` and not elsewhere in the plugin repository. WordPress only loads `src/`.
 
 ## Rebuild CSS and JavaScript while you work
 
@@ -24,7 +24,7 @@ and not elsewhere in the plugin repository. WordPress only loads `src/`.
    make watch
    ```
 
-2. Edit a `.scss` file under `tainacan/src/views/` or a `.js`/`.vue` file.
+2. Edit a `.scss` file under `TAINACAN_PLUGIN_PATH/src/views/` or a `.js`/`.vue` file.
 3. The watcher detects the change and recompiles. Reload the browser.
 
 Watch mode polls every two seconds rather than using filesystem events, because
@@ -56,10 +56,10 @@ make wp ARGS="plugin list"      # wp-cli as www-data, best for writes
 Use `make wp` for anything that writes to `wp-config.php`, so the file stays
 owned by `www-data`.
 
-## Point at an external plugin clone
+## Point at another plugin checkout
 
-By default the plugin comes from the `tainacan/` submodule. To develop against a
-clone elsewhere on disk, edit `.env`:
+By default the plugin is the sibling directory `../tainacan`. To use a checkout
+elsewhere on disk, edit `.env`:
 
 ```sh
 TAINACAN_PLUGIN_PATH=/absolute/path/to/tainacan
@@ -77,7 +77,7 @@ Pass the repository root; the stack appends `/src` itself.
 
 | Symptom | Fix |
 |---|---|
-| PHP edit invisible | confirm the file is under `tainacan/src/` |
-| Styles unchanged | the watcher is not running, or the SCSS entry is not in `tainacan/compile-sass.sh` |
+| PHP edit invisible | confirm the file is under the plugin checkout's `src/` |
+| Styles unchanged | the watcher is not running, or the SCSS entry is not in the plugin's `compile-sass.sh` |
 | `Read-only file system` | expected for the web tier; write through the builder or the database |
 | Blank admin | assets are missing; run `make assets` |
