@@ -65,7 +65,7 @@ make up        # start db + WordPress (detached)
 make watch     # second terminal: rebuild assets on change
 ```
 
-- Edit a PHP file under `../tainacan/src/` (or wherever your clone lives) and refresh the browser.
+- Edit a PHP file under `TAINACAN_PLUGIN_PATH/src/` and refresh the browser.
 - Edit a `.js`, `.vue` or `.scss` file and the watcher rebuilds automatically.
 
 If you prefer building on demand instead of watching:
@@ -201,11 +201,5 @@ dockerfiles/builder/         node 22 + PHP 8.3 + composer + rsync build image
 docs/ + mkdocs.yml           documentation site (Diátaxis, MkDocs Material)
 AGENTS.md                    project guide for coding agents
 ```
-
-### Final remarks
-
-The `www/wp-content` folder will have all your plugins and themes. So if you want to have addtional plugins or themes, simply add them there.
-
-The repositories are cloned inside the `src` folder. After making changes to the code, enter those directories to commit.
 
 

@@ -5,7 +5,8 @@ The sprint board for the three phases described in
 That page is the design; this page is the order of execution.
 
 `AGENTS.md` covers the repository rules that every sprint gate enforces. Sprint
-work on plugin code is committed inside the `tainacan/` submodule; sprint pages
+work on plugin code is committed in the plugin repository
+(`TAINACAN_PLUGIN_PATH`, default `../tainacan`); sprint pages
 and stack changes are committed here.
 
 ## How sprints are structured
@@ -51,7 +52,7 @@ success from the admin UI.
 
 **Gate 3 — Checkpoint**
 
-- Commit inside `tainacan/` with a message prefixed `sprint-N:`.
+- Commit in the plugin repository with a message prefixed `sprint-N:`.
 - Sprint page updated: tasks marked, gate results pasted, findings appended.
 - One line appended to [`../progress/activity-log.md`](../progress/activity-log.md).
 - Status flipped on the board below.

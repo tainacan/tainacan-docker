@@ -16,14 +16,15 @@ docker info --format '{{.ServerVersion}}'
 
 You also need `git` and `make`.
 
-## 1. Clone with the submodules
+## 1. Clone the plugin and this repository
+
+The plugin is a sibling checkout, not part of this repository.
 
 ```sh
-git clone --recurse-submodules <this-repo> tainacan-docker
+git clone https://github.com/tainacan/tainacan.git ../tainacan
+git clone <this-repo> tainacan-docker
 cd tainacan-docker
 ```
-
-If you already cloned without submodules, run `make submodules`.
 
 ## 2. Create your environment file
 
@@ -56,7 +57,7 @@ Open <http://localhost:8080/wp-admin> and sign in with the credentials from
 
 ## 5. Make a live PHP edit
 
-Open `tainacan/src/tainacan.php` and find the plugin header. Change the
+Open `TAINACAN_PLUGIN_PATH/src/tainacan.php` (from the clone above, `../tainacan/src/tainacan.php`) and find the plugin header. Change the
 `Description` line, save, and reload the admin. The Plugins screen shows the new
 description immediately: there is no build step for PHP.
 
@@ -70,7 +71,7 @@ Assets do need a build. In a second terminal:
 make watch
 ```
 
-Edit any `.scss` file under `tainacan/src/` and save. The watcher reports a change
+Edit any `.scss` file under `TAINACAN_PLUGIN_PATH/src/` and save. The watcher reports a change
 and recompiles within a couple of seconds.
 
 Stop the watcher with `Ctrl+C` when you are done.

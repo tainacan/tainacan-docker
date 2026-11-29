@@ -77,7 +77,7 @@ valid value instead of guessing.
 
 Gate 1: `make guard`, `php -l`, ability count.
 Gate 2: `--filter Test_Abilities`, `make test`, `make docs-build`.
-Gate 3: submodule commit, findings, activity log, board.
+Gate 3: plugin repository commit, findings, activity log, board.
 
 ## Risks
 

@@ -36,7 +36,8 @@ The plugin directory is mounted into the WordPress web root. That is precisely t
 direction in which generated files can leak back into a source repository:
 plugin updates, stray caches, debug logs, an accidental core file.
 
-Mounting `tainacan/src` read-only for the `wordpress` and `nginx` services
+Mounting the plugin `src/` directory (`TAINACAN_PLUGIN_PATH`, default
+`../tainacan`) read-only for the `wordpress` and `nginx` services
 removes the possibility rather than relying on
 discipline. A write attempt fails with `Read-only file system`. Only the builder
 container has a read-write mount, and it is not reachable over HTTP.
@@ -79,7 +80,7 @@ The plugin's own `build.sh` gates `composer install` behind a checksum file and
 writes that file even when the install fails, which can leave `src/vendor`
 missing while the gate believes the step is done. `make vendor` is the
 environment's guard against that: it installs the dependencies whenever
-`tainacan/src/vendor/autoload.php` is absent.
+`${TAINACAN_PLUGIN_PATH}/src/vendor/autoload.php` is absent.
 
 ## Why the watchers poll
 
