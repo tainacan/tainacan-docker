@@ -120,8 +120,31 @@ first-class data (`Generic_Mapper` + array registration + a disable API), while
 - Full suite green: `OK (657 tests, 6125 assertions)`; mapper subset
   `OK (16 tests, 113 assertions)`.
 
-### Remaining
+### 2026-12-15 (WikiData input UI)
 
-- The admin UI (mapper pages, WikiData autocomplete input) is the next increment
-  and stays out of #1464 for now. Persistence for user-defined mappers is still
-  unbuilt on both branches.
+- Ported the WikiData metadata input: the Vue component + extra-component JS
+  entry, the `tainacan-metadatum-get-metadata-type-object` filter, and the
+  `tainacan_wikidata_component` webpack entry (`e88783b9b`). Fixed the ported
+  component's deprecated `slot`/`slot-scope` attributes and `/deep/` selectors
+  for the current Vue 3 + dart-sass build. Build is green.
+
+### Remaining — mapper admin pages (the "create/disable via interface" half)
+
+Mapped the dependency chain; it is a breaking, multi-part slice that needs its
+own pass:
+
+- Rename `REST_Metadatum_Mappers_Controller` rest_base `metadatum-mappers` →
+  `mappers` and add `/mappers/{slug}` + `/collection/{id}/mappers` routes plus
+  the disable logic in `update_item`.
+- Store module rewrite: replace `fetchMetadatumMappers`/`updateMetadataMapperMetadata`
+  with `fetchMapper`/`fetchMappers` (+ getters/mutations) hitting the new routes.
+- Router helpers (`getMappersPath`, `getCollectionMappersPath`, `getMapperEditPath`,
+  `getCollectionMapperEditPath`) in `admin-utilities.js`.
+- The 3 Vue pages (`mappers-page`, `mappers-list`, `mapper-edition-form`), router
+  entries, and navigation links (`primary-menu`, `collection-subheader`), plus the
+  `hidePrimaryMenuMappersButton` admin option.
+- i18n strings (`mapper`, `mappers`, `title_repository_mappers_page`, etc.).
+- `metadata-mapping-list.vue` / `metadata-page.vue` wiring for per-collection mapping.
+
+The unrelated `ProcessesPage` and router/whitespace churn in `feature/783` is
+deliberately not ported.
