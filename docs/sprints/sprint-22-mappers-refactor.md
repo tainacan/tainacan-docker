@@ -91,7 +91,28 @@ Implementation order: (1)+(3) first — they are small and unlock the issue's co
 - Committed `sprint-22:` (19ad77203) on `feature/783-refactor-mappers` and
   opened PR [#1464](https://github.com/tainacan/tainacan/pull/1464).
 
+### Prior work discovered on `feature/783`
+
+The remote has an orphaned `feature/783` branch (never a PR) with substantial
+WIP for this issue, authored earlier and never merged:
+
+- `Tainacan\Mappers\Wiki_Data` (a concrete WikiData mapper class, 250 lines) and
+  its Vue input component (398 lines), registered in `Mappers_Handler::init()`.
+- `Mapper` base gains `$description`, `$add_meta_form`, a constructor, and
+  `_toArray($collection_id)` / `get_metadata($collection_id)` that fold in
+  per-collection custom mappings from `exposer_mapping`.
+- `Mappers_Handler::get_mapper_by_slug()` (note: `$return_mapper` is used
+  uninitialized on the not-found path).
+- Full admin UI: `mappers-page.vue`, `mappers-list.vue`,
+  `mapper-edition-form.vue`, router/store wiring, and "remove disabled mapper
+  in exposers" via `show_ui` in `REST_Exposers_Controller`.
+
+Overlap with PR #1464 is in goal, not approach: #1464 makes definitions
+first-class data (`Generic_Mapper` + array registration + a disable API), while
+`feature/783` keeps mappers as classes and adds the WikiData class plus the UI.
+
 ### Remaining
 
-- Persistence (a `tainacan-mapper` post type) and the admin enable/disable
-  toggle; then the WikiData definition and form-input hooks.
+- Reconcile `feature/783` (port the WikiData class, the mapper admin UI and the
+  per-collection custom-mapping support onto the #1464 foundation, or revive the
+  branch). Persistence for user-defined mappers is still unbuilt on both.

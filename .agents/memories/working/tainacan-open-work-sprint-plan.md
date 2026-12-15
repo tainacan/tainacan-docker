@@ -95,5 +95,8 @@ already conflicts with `develop`). PR body `Closes #` is blank — must referenc
    answered the reviewer ping. Awaiting review/merge (CI re-running on the new head).
 3. Sprint 22 first increment landed as PR #1464 (definitions-as-data + disable).
    Sprint 23 first increment landed as PR #1465 (consent-gated telemetry collector).
-   Remaining for both: persistence/admin UI, WikiData definition, collector
+   Discovery: remote `feature/783` (never a PR) holds substantial prior work for #783
+   — a Wiki_Data class + Vue input, mapper admin UI, per-collection custom mappings,
+   and show_ui-based disable in exposers. It must be reconciled with #1464 before
+   either is final. Remaining for both sprints: persistence/admin UI, collector
    endpoint and the wp.org compliance check.
