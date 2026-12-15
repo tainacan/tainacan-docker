@@ -95,6 +95,19 @@ Status legend: `planned`, `active`, `done`, `blocked`.
 | 18 | Assisted authoring and the trust-boundary test suite | 3.6, 3.7 | 15 | planned |
 | 19 | Hand-off audit playbook and release checkpoint | 3.9 | 17, 18 | planned |
 
+### Assigned open work (Diego Dorgam)
+
+Work assigned to `diegodorgam` in [`tainacan/tainacan`](https://github.com/tainacan/tainacan)
+as of 2026-12-15. Numbered after Phase 3; tracked against the GitHub issues and
+PRs, not the ability work-breakdown IDs.
+
+Sprint | Goal | Depends on | Status |
+|---|---|---|---|
+[20](sprint-20-abilities-review.md) | Address PR #1337 review feedback (12 inline comments + split api/endpoints fixes) | — | active |
+[21](sprint-21-pagination-links.md) | Land PR #1391 REST pagination Link headers | — | planned |
+[22](sprint-22-mappers-refactor.md) | Design + implement issue #783 Refactor Mappers | — | planned |
+[23](sprint-23-telemetry.md) | Design + implement issue #1152 Telemetry | — | planned |
+
 ## Dependency shape
 
 ```mermaid
