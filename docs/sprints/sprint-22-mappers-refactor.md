@@ -111,8 +111,17 @@ Overlap with PR #1464 is in goal, not approach: #1464 makes definitions
 first-class data (`Generic_Mapper` + array registration + a disable API), while
 `feature/783` keeps mappers as classes and adds the WikiData class plus the UI.
 
+### 2026-12-15 (backend port from feature/783)
+
+- Ported the backend half of `feature/783` onto #1464 (`e54479f9f`):
+  `Mapper::get_metadata($collection_id)` + `$description`/`$add_meta_form`, the
+  `Wiki_Data` mapper, collection-level `disabled_mappers` (entity + repository +
+  collection-scoped exposers route), and `Mappers_Handler::get_mapper_by_slug()`.
+- Full suite green: `OK (657 tests, 6125 assertions)`; mapper subset
+  `OK (16 tests, 113 assertions)`.
+
 ### Remaining
 
-- Reconcile `feature/783` (port the WikiData class, the mapper admin UI and the
-  per-collection custom-mapping support onto the #1464 foundation, or revive the
-  branch). Persistence for user-defined mappers is still unbuilt on both.
+- The admin UI (mapper pages, WikiData autocomplete input) is the next increment
+  and stays out of #1464 for now. Persistence for user-defined mappers is still
+  unbuilt on both branches.

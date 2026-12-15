@@ -93,10 +93,9 @@ already conflicts with `develop`). PR body `Closes #` is blank — must referenc
 2. Sprint 21 done: PR #1391's head branch was deleted; recovered the three commits
    via `refs/pull/1391/head`, rebased onto `develop` cleanly, recreated the branch and
    answered the reviewer ping. Awaiting review/merge (CI re-running on the new head).
-3. Sprint 22 first increment landed as PR #1464 (definitions-as-data + disable).
-   Sprint 23 first increment landed as PR #1465 (consent-gated telemetry collector).
-   Discovery: remote `feature/783` (never a PR) holds substantial prior work for #783
-   — a Wiki_Data class + Vue input, mapper admin UI, per-collection custom mappings,
-   and show_ui-based disable in exposers. It must be reconciled with #1464 before
-   either is final. Remaining for both sprints: persistence/admin UI, collector
-   endpoint and the wp.org compliance check.
+3. Sprint 22: #1464 now carries both increments — definitions-as-data + disable
+   (19ad77203) and the backend port from feature/783 (e54479f9f): Mapper::get_metadata,
+   Wiki_Data, collection-level disabled_mappers + exposers route, get_mapper_by_slug.
+   Remaining: the mapper admin UI/WikiData input, and persistence for user-defined
+   mappers. Sprint 23: #1465 (consent-gated telemetry); remaining collector endpoint
+   and wp.org compliance check.
