@@ -71,4 +71,19 @@ Every open question in the issue resolved to a conservative default:
 
 ## Execution log
 
-Findings, appended as work happens. Not intentions.
+### 2026-12-15
+
+- Implemented the consent-gated collector: a `Tainacan\Telemetry` singleton
+  (`class-tainacan-telemetry.php`) with `enable()`/`disable()`, an anonymous
+  UUID site id, a weekly `wp_schedule_event`, and an allowlisted
+  `build_payload()`. `send()` is a no-op until `tainacan_telemetry_endpoint`
+  is configured.
+- Full suite green: `OK (652 tests, 6110 assertions)`; telemetry subset
+  `OK (3 tests, 15 assertions)`.
+- Committed `sprint-23:` (a1d4c0524) on `feature/1152-telemetry` and opened
+  PR [#1465](https://github.com/tainacan/tainacan/pull/1465).
+
+### Remaining
+
+- The admin notice/settings screen that asks for consent and shows the exact
+  payload, plus the collector endpoint, and the WordPress.org compliance check.

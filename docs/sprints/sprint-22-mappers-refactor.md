@@ -80,4 +80,18 @@ Implementation order: (1)+(3) first — they are small and unlock the issue's co
 
 ## Execution log
 
-Findings, appended as work happens. Not intentions.
+### 2026-12-15
+
+- Implemented (1) definitions-as-data and (3) disable: new `Generic_Mapper`,
+  `register_mapper()` accepting arrays, a shared `instantiate()` factory, and
+  `disable_mapper()`/`enable_mapper()`/`is_mapper_disabled()` plus the
+  `tainacan_mappers_list` and `tainacan_disabled_mappers` filters.
+- Full suite green: `OK (653 tests, 6108 assertions)`; mapper subset
+  `OK (12 tests, 96 assertions)`.
+- Committed `sprint-22:` (19ad77203) on `feature/783-refactor-mappers` and
+  opened PR [#1464](https://github.com/tainacan/tainacan/pull/1464).
+
+### Remaining
+
+- Persistence (a `tainacan-mapper` post type) and the admin enable/disable
+  toggle; then the WikiData definition and form-input hooks.

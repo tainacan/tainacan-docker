@@ -93,4 +93,7 @@ already conflicts with `develop`). PR body `Closes #` is blank — must referenc
 2. Sprint 21 done: PR #1391's head branch was deleted; recovered the three commits
    via `refs/pull/1391/head`, rebased onto `develop` cleanly, recreated the branch and
    answered the reviewer ping. Awaiting review/merge (CI re-running on the new head).
-3. Sprint 22 (issue #783) and 23 (issue #1152) start with a design pass before code.
+3. Sprint 22 first increment landed as PR #1464 (definitions-as-data + disable).
+   Sprint 23 first increment landed as PR #1465 (consent-gated telemetry collector).
+   Remaining for both: persistence/admin UI, WikiData definition, collector
+   endpoint and the wp.org compliance check.
