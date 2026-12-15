@@ -76,10 +76,12 @@ the `api/endpoints` fixes living in a separate PR off `develop`.
 - Committed `sprint-20:` (8f137ded8), pushed to `feature/abilities`, fixed the
   PR body `Closes #` → `Closes #1271`, and posted a review-response comment.
 
-### Remaining
+### 2026-12-15 (rebase)
 
-- Rebase `feature/abilities` onto `develop` after PR
-  [#1462](https://github.com/tainacan/tainacan/pull/1462) merges, dropping
-  `aa709f7e6` (its item-validation half was already in `develop`, so the
-  separate PR carries only the taxonomy/term reset). This rewrites branch
-  history and is done with a force-push after the merge.
+- Rebased `feature/abilities` onto current `develop` and dropped `aa709f7e6`
+  (force-pushed as `329dedfbd`). The item-validation half was already in
+  `develop`, and the taxonomy/term reset lives in
+  [#1462](https://github.com/tainacan/tainacan/pull/1462).
+- Consequence: `test_two_taxonomies_and_terms_in_one_process` depends on the
+  #1462 reset, so it stays red on this PR until #1462 merges. Documented on the
+  PR.
