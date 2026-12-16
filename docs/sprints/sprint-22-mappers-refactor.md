@@ -128,23 +128,25 @@ first-class data (`Generic_Mapper` + array registration + a disable API), while
   component's deprecated `slot`/`slot-scope` attributes and `/deep/` selectors
   for the current Vue 3 + dart-sass build. Build is green.
 
-### Remaining — mapper admin pages (the "create/disable via interface" half)
+### 2026-12-16 (mapper admin UI)
 
-Mapped the dependency chain; it is a breaking, multi-part slice that needs its
-own pass:
+- Added a new `REST_Mappers_Controller` (`/mappers`, `/mappers/{slug}`,
+  `/collection/{id}/mappers`) with correct permission callbacks (mapping requires
+  editing each metadatum; disabling requires editing the collection) — the legacy
+  `metadatum-mappers` controller is left intact, so no breaking rename
+  (`25517c305`).
+- Added the Vuex state/getters/mutations/actions (`mappers`/`mapper`,
+  `fetchMappers`/`fetchMapper`) non-destructively alongside the legacy
+  `metadatumMappers` state.
+- Added router helpers and repository + collection-scoped mappers routes, and the
+  mapper i18n strings.
+- Ported the three Vue pages (`mappers-page`, `mappers-list`,
+  `mapper-edition-form`) and fixed them for the current Vue 3 build (`v-model` on
+  `b-loading`, removed deprecated `.sync`) (`e89e7155c`). Build green.
 
-- Rename `REST_Metadatum_Mappers_Controller` rest_base `metadatum-mappers` →
-  `mappers` and add `/mappers/{slug}` + `/collection/{id}/mappers` routes plus
-  the disable logic in `update_item`.
-- Store module rewrite: replace `fetchMetadatumMappers`/`updateMetadataMapperMetadata`
-  with `fetchMapper`/`fetchMappers` (+ getters/mutations) hitting the new routes.
-- Router helpers (`getMappersPath`, `getCollectionMappersPath`, `getMapperEditPath`,
-  `getCollectionMapperEditPath`) in `admin-utilities.js`.
-- The 3 Vue pages (`mappers-page`, `mappers-list`, `mapper-edition-form`), router
-  entries, and navigation links (`primary-menu`, `collection-subheader`), plus the
-  `hidePrimaryMenuMappersButton` admin option.
-- i18n strings (`mapper`, `mappers`, `title_repository_mappers_page`, etc.).
-- `metadata-mapping-list.vue` / `metadata-page.vue` wiring for per-collection mapping.
+### Remaining
 
-The unrelated `ProcessesPage` and router/whitespace churn in `feature/783` is
-deliberately not ported.
+- A navigation menu link for Mappers (the current admin menu is a separate app;
+  the routes are already reachable at `/mappers` and `/collections/:id/mappers`).
+- Optional: `metadata-mapping-list.vue` wiring for per-collection mapping inside
+  the metadata page.

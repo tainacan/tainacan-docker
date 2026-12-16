@@ -93,10 +93,9 @@ already conflicts with `develop`). PR body `Closes #` is blank — must referenc
 2. Sprint 21 done: PR #1391's head branch was deleted; recovered the three commits
    via `refs/pull/1391/head`, rebased onto `develop` cleanly, recreated the branch and
    answered the reviewer ping. Awaiting review/merge (CI re-running on the new head).
-3. Sprint 22: #1464 now carries definitions-as-data + disable (19ad77203), the
-   backend port (e54479f9f: Mapper::get_metadata, Wiki_Data, collection-level
-   disabled_mappers + exposers route, get_mapper_by_slug) and the WikiData input UI
-   (e88783b9b: component + metadata-type filter + webpack entry). Remaining for #783:
-   the mapper admin pages — a breaking REST rename (metadatum-mappers -> mappers) +
-   store rewrite + 3 Vue pages + navigation, mapped on the sprint page. Sprint 23:
-   #1465 (consent-gated telemetry); remaining collector endpoint + wp.org check.
+3. Sprint 22: #1464 now carries the full mappers feature — definitions-as-data +
+   disable (19ad77203), backend port (e54479f9f), WikiData input UI (e88783b9b), and
+   the mapper admin UI (25517c305 REST_Mappers_Controller + e89e7155c Vue pages/store/
+   routes). Only the navigation menu link and optional per-collection mapping UI in
+   the metadata page remain. Sprint 23: #1465 (consent-gated telemetry); remaining
+   collector endpoint + wp.org check.
