@@ -86,10 +86,13 @@ already conflicts with `develop`). PR body `Closes #` is blank — must referenc
 
 ## Next action
 
-1. Sprint 20 done and rebased: review fixes pushed to PR #1337; the api/endpoints
-   split is PR [#1462](https://github.com/tainacan/tainacan/pull/1462) (taxonomy/term
-   reset only). `feature/abilities` was rebased onto `develop` (force-push 329dedfbd)
-   and now depends on #1462 — its taxonomy regression test stays red until #1462 merges.
+1. Sprint 20 done: review fixes pushed to PR #1337; the api/endpoints split is
+   PR [#1462](https://github.com/tainacan/tainacan/pull/1462). #1462's review is
+   addressed (two leak regression tests added) and #1337 is now stacked on it
+   (base = fix/rest-validate-and-reset-entities), so #1337 is green. Once #1462
+   merges to develop, retarget/rebase #1337 onto develop. Note: gh account keeps
+   getting switched back to diego-dorgam_wwg; switch to diegodorgam + run
+   `gh auth setup-git` before pushing.
 2. Sprint 21 done: PR #1391's head branch was deleted; recovered the three commits
    via `refs/pull/1391/head`, rebased onto `develop` cleanly, recreated the branch and
    answered the reviewer ping. Awaiting review/merge (CI re-running on the new head).
