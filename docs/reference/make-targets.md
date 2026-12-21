@@ -64,6 +64,8 @@ All have defaults in `.env.example`; `.env` overrides them.
 | `WP_SITE_URL` | `http://localhost:8080` | WordPress home and site URL |
 | `WP_TITLE` | `Tainacan Dev` | Site title |
 | `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD` / `WP_ADMIN_EMAIL` | `tainacan` / `tainacan` / `tainacan@local.test` | Admin account |
+| `WP_DEBUG` | `1` | Enable WordPress debug mode |
+| `WP_DEBUG_LOG` | `0` | Set to `1` to write to `wp-content/debug.log` when `WP_DEBUG` is enabled. Apply with `make up`. |
 | `DB_NAME` / `DB_USER` / `DB_PASSWORD` / `DB_ROOT_PASSWORD` | `tainacan` | Database credentials |
 | `DB_PORT` | `3306` | Host port for MariaDB |
 | `DB_PREFIX` | `wp_` | Table prefix |

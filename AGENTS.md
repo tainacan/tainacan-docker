@@ -111,8 +111,12 @@ host, which is what keeps WordPress out of the repositories.
 ### 4.3 Environment variables
 
 All defaults are documented in `.env.example`. Important ones:
-`WP_PORT`, `WP_SITE_URL`, `WP_TITLE`, `WP_ADMIN_*`, `DB_*`, `DB_PREFIX`,
+`WP_PORT`, `WP_SITE_URL`, `WP_TITLE`, `WP_ADMIN_*`, `WP_DEBUG`, `WP_DEBUG_LOG`, `DB_*`, `DB_PREFIX`,
 `TAINACAN_PLUGIN_PATH`, `TAINACAN_BG_LOOPBACK_URL`, `ES_PORT`.
+
+`WP_DEBUG_LOG` defaults to `0`. Set it to `1` with `WP_DEBUG=1` and run
+`make up` to log to `wp-content/debug.log` in `wordpress_data`. The official
+WordPress Docker config reads the setting through `WORDPRESS_CONFIG_EXTRA`.
 
 `TAINACAN_PLUGIN_PATH` defaults to `../tainacan` (a sibling folder). Pass the
 repository root; the stack appends `/src` itself.
