@@ -79,6 +79,18 @@ make assets-prod   # production build
 deliver filesystem events from the host into Linux containers. Polling is the
 reliable choice on macOS and also works on Linux.
 
+### WordPress debug log
+
+With `WP_DEBUG=1`, set `WP_DEBUG_LOG=1` in `.env` and run `make up`. WordPress
+creates `wp-content/debug.log` when it first logs a message. Open it at
+<http://localhost:8080/wp-content/debug.log> with the default port. Set
+`WP_DEBUG_LOG=0` and run `make up` to stop file logging. The existing log file
+stays in the WordPress volume.
+
+If you previously set `WP_DEBUG_LOG` manually in `wp-config.php`, remove that
+definition once with `make wp ARGS="config delete WP_DEBUG_LOG --type=constant"`
+so the environment setting can take effect without a duplicate definition.
+
 ## Make targets
 
 Run `make` or `make help` for the list. The main ones:

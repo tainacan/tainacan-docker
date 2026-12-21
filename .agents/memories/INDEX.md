@@ -19,3 +19,4 @@ is not listed here will not be found by recall.
 | [2026-10-03 stack rewrite](episodic/2026-10-03-stack-rewrite.md) | episodic | docker, architecture, decision | high | active |
 | [2026-10-03 compose simplification](episodic/2026-10-03-compose-simplification.md) | episodic | docker, compose, simplification | high | active |
 | [2026-10-03 plugin-only stack](episodic/2026-10-03-plugin-only-stack.md) | episodic | docker, scope, theme, git-hooks | high | active |
+| [2026-12-20 WordPress debug log](episodic/2026-12-20-wordpress-debug-log.md) | episodic | docker, wordpress, debugging | high | active |
