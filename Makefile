@@ -153,7 +153,7 @@ export PACKAGE_BUILD_SH
 
 .PHONY: help env config vendor ps up up-elastic down reset restart logs \
         shell db-shell wp assets assets-prod package watch setup harden \
-        bg-loopback cron test guard docs-serve docs-build
+        bg-loopback cron test test-private-files guard docs-serve docs-build
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -265,6 +265,33 @@ test: config assets up ## Run the plugin PHPUnit suite in the builder image
 	$(WATCH) run --rm --no-deps \
 		-e WP_TESTS_DIR=/tmp/wp-tests/wordpress-tests-lib \
 		builder sh -lc './tests/bin/install-wp-tests.sh tainacan_test root "$(DB_ROOT_PASSWORD)" /tmp/wp-tests db:3306 latest && src/vendor/bin/phpunit'
+
+# Use a disposable web root. A 204 from /index.php proves the request reached WordPress routing.
+test-private-files: ## Check public, protected and missing item paths in isolated nginx
+	@docker run --rm --network none --add-host wordpress:127.0.0.1 \
+		-v "$(CURDIR)/dockerfiles/nginx/default.conf:/tmp/site.conf:ro" nginx:1.27-alpine sh -ec '\
+		sed "/^server {/a\\    location = /index.php { return 204; }" /tmp/site.conf > /etc/nginx/conf.d/default.conf; \
+		root=/wp-content/uploads/tainacan-items; \
+		for path in 1/2 1/_x_3 _x_4/2 _x_4/_x_3; do \
+			mkdir -p "/var/www/html$$root/$$path"; \
+			echo fixture > "/var/www/html$$root/$$path/photo.jpg"; \
+		done; \
+		nginx -t; nginx; \
+		check() { \
+			status=$$(curl -sS -o /dev/null -w "%{http_code}" "http://127.0.0.1$$root/$$1"); \
+			echo "$$1 returned $$status (expected $$2)"; \
+			test "$$status" = "$$2"; \
+		}; \
+		check 1/2/photo.jpg 200; \
+		check 1/_x_3/photo.jpg 403; \
+		check _x_4/2/photo.jpg 403; \
+		check _x_4/_x_3/photo.jpg 403; \
+		check _x_0000/0000/test.jpg 403; \
+		check 1/_x_3/document.pdf 403; \
+		check 1/3/photo.jpg 204; \
+		check 1/3/document.pdf 204; \
+		check 1/2/file.php 403; \
+		check .htaccess 403'
 
 guard: ## Fail when WordPress core files appear inside the Tainacan checkout
 	@status=0; \
