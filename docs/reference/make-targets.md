@@ -42,6 +42,7 @@ list. There are no shell wrapper scripts.
 | Target | Effect |
 |---|---|
 | `make test` | Install the WP test library if needed, then run PHPUnit |
+| `make test-private-files` | Check nginx item file routing with disposable fixtures and a stub WordPress front controller. Requires Docker only. |
 | `make guard` | Fail if a WordPress core artifact appears in a Tainacan checkout |
 | `make harden` | Also set `DISALLOW_FILE_MODS` in `wp-config.php` |
 | `make bg-loopback` | Point the background-process loopback at internal nginx (fixes processes stuck in "waiting") |

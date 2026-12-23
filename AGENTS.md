@@ -94,6 +94,10 @@ mkdocs.yml                   documentation site config
 Request flow: browser -> `nginx:80` -> static files from the shared volume, or
 `fastcgi_pass wordpress:9000` for PHP -> `wordpress` -> `db`.
 
+Keep the Tainacan item location ahead of generic image handling. Direct
+protected paths must return 403 and missing clean paths must reach WordPress.
+Run `make test-private-files` after editing nginx routing.
+
 ### 4.2 Mounts
 
 | Host | Container | Mode | Services |

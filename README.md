@@ -97,6 +97,7 @@ Run `make` or `make help` for the list. The main ones:
 | `make logs` | Follow WordPress logs |
 | `make up-elastic` | Enable Elasticsearch 8 for Tainacan |
 | `make test` | Run the plugin PHPUnit suite |
+| `make test-private-files` | Test nginx item file routing in a disposable container |
 | `make bg-loopback` | Point the background-process loopback at internal nginx (fixes processes stuck in `waiting`) |
 | `make cron` | Run the due WP-Cron events once (the stack has no cron daemon) |
 | `make docs-serve` / `make docs-build` | Serve / build the documentation site |
@@ -131,6 +132,19 @@ To avoid that, `make setup` runs `wp core update` followed by `wp core update-db
 right after install, so both a fresh setup and a re-run bring the volume to the
 latest release. Background auto-updates (`AUTOMATIC_UPDATER_DISABLED`,
 `WP_AUTO_UPDATE_CORE`) stay disabled; the update is explicit, part of setup.
+
+## Private item files
+
+Under `wp-content/uploads/tainacan-items/`, nginx serves public files directly
+and forwards missing paths to WordPress for permission checks. Direct requests
+to protected `_x_` directories return 403. Use the clean URLs from WordPress
+even when signed in.
+
+If you customize `TAINACAN_ITEMS_UPLOADS_DIR` or `TAINACAN_PRIVATE_FOLDER_PREFIX`,
+update the matching rules in [default.conf](dockerfiles/nginx/default.conf).
+After changing the configuration, run `docker compose up -d --force-recreate nginx`
+and verify access in a fresh browser session. Previously cached images may
+remain available until their cached copies expire or are cleared.
 
 ## Elasticsearch
 
